@@ -37,6 +37,8 @@
 						<th>Code</th>
 						<th>Shop Name</th>
 						<th>Owner</th>
+						<th>Email</th>
+						<th>Phone</th>
 						<th>Status</th>
 						<th>Action</th>
 					</tr>
@@ -53,6 +55,8 @@
 							<td><?php echo ($row['code']) ?></td>
 							<td><?php echo ucwords($row['shop_name']) ?></td>
 							<td><?php echo ucwords($row['shop_owner']) ?></td>
+							<td><?php echo ucwords($row['email']) ?></td>
+							<td><?php echo ucwords($row['contact']) ?></td>
 							<td class="text-center">
 								<?php if($row['status'] == 1): ?>
 									<span class="bage badge-primary px-3 rounded-pill">Active</span>

@@ -40,7 +40,7 @@
 
       <form id="login-frm" action="" method="post">
         <div class="input-group mb-3">
-          <input type="text" class="form-control" name="username" autofocus placeholder="Username">
+          <input type="email" class="form-control" name="email" autofocus placeholder="Enter your Email">
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-user"></span>

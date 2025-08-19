@@ -20,6 +20,8 @@ Class Master extends DBConnection {
 			exit;
 		}
 	}
+
+	// function to save shop type
 	function save_shop_type(){
 		extract($_POST);
 		$data = "";
@@ -58,6 +60,8 @@ Class Master extends DBConnection {
 			$this->settings->set_flashdata('success',$resp['msg']);
 		return json_encode($resp);
 	}
+
+	// function to delete shop type
 	function delete_shop_type(){
 		extract($_POST);
 		$del = $this->conn->query("UPDATE `shop_type_list` set delete_flag = 1 where id = '{$id}'");
@@ -71,6 +75,65 @@ Class Master extends DBConnection {
 		return json_encode($resp);
 
 	}
+	
+	// Function to save gas weight
+
+function save_gas_weight(){
+		extract($_POST);
+		$data = "";
+		foreach($_POST as $k =>$v){
+			if(!in_array($k,array('id'))){
+				if(!empty($data)) $data .=",";
+				$data .= " `{$k}`='{$this->conn->real_escape_string($v)}' ";
+			}
+		}
+		
+		$check = $this->conn->query("SELECT * FROM `gas_weight_list` where `gas_weight` = '{$gas_weight}' and vendor_id = '{$vendor_id}' and delete_flag = 0 ".(!empty($id) ? " and id != {$id} " : "")." ")->num_rows;
+		if($this->capture_err())
+			return $this->capture_err();
+		if($check > 0){
+			$resp['status'] = 'failed';
+			$resp['msg'] = " Similar gas weight already exists.";
+		}else{
+			if(empty($id)){
+				$sql = "INSERT INTO `gas_weight_list` set {$data} ";
+			}else{
+				$sql = "UPDATE `gas_weight_list` set {$data} where id = '{$id}' ";
+			}
+			$save = $this->conn->query($sql);
+			if($save){
+				$resp['status'] = 'success';
+				if(empty($id))
+				$resp['msg'] = " New gas weight successfully saved.";
+				else
+				$resp['msg'] = " gas weight successfully updated.";
+			}else{
+				$resp['status'] = 'failed';
+				$resp['err'] = $this->conn->error."[{$sql}]";
+			}
+		}
+		if($resp['status'] == 'success')
+			$this->settings->set_flashdata('success',$resp['msg']);
+		return json_encode($resp);
+	}
+
+	
+
+	// function to delete gas_weight	
+	function delete_gas_weight(){
+		extract($_POST);
+		$del = $this->conn->query("UPDATE `gas_weight_list` set delete_flag = 1 where id = '{$id}'");
+		if($del){
+			$resp['status'] = 'success';
+			$this->settings->set_flashdata('success'," Gas Weight successfully deleted.");
+		}else{
+			$resp['status'] = 'failed';
+			$resp['error'] = $this->conn->error;
+		}
+		return json_encode($resp);
+
+	}
+// function to save category
 	function save_category(){
 		extract($_POST);
 		$data = "";
@@ -109,6 +172,7 @@ Class Master extends DBConnection {
 			$this->settings->set_flashdata('success',$resp['msg']);
 		return json_encode($resp);
 	}
+	// function to delete category
 	function delete_category(){
 		extract($_POST);
 		$del = $this->conn->query("UPDATE `category_list` set delete_flag = 1 where id = '{$id}'");
@@ -122,6 +186,8 @@ Class Master extends DBConnection {
 		return json_encode($resp);
 
 	}
+
+	// function to save product
 	function save_product(){
 		$_POST['description'] = htmlentities($_POST['description']);
 		extract($_POST);
@@ -191,6 +257,7 @@ Class Master extends DBConnection {
 			$this->settings->set_flashdata('success',$resp['msg']);
 		return json_encode($resp);
 	}
+	// function to delete product
 	function delete_product(){
 		extract($_POST);
 		$del = $this->conn->query("UPDATE `product_list` set `delete_flag` = 1 where id = '{$id}'");
@@ -204,6 +271,7 @@ Class Master extends DBConnection {
 		return json_encode($resp);
 
 	}
+	// function to add product to cart
 	function add_to_cart(){
 		$_POST['client_id'] = $this->settings->userdata('id');
 		extract($_POST);
@@ -233,6 +301,7 @@ Class Master extends DBConnection {
 		$this->settings->set_flashdata('success',$resp['msg']);
 		return json_encode($resp);
 	}
+	// function to update cart
 	function update_cart_qty(){
 		extract($_POST);
 		$update_cart = $this->conn->query("UPDATE `cart_list` set `quantity` = '{$quantity}' where id = '{$cart_id}'");
@@ -265,6 +334,7 @@ Class Master extends DBConnection {
 		}
 		return json_encode($resp);
 	}
+	//function to place order
 	function place_order(){
 		extract($_POST);
 		$inserted=[];
@@ -331,6 +401,8 @@ Class Master extends DBConnection {
 
 		return json_encode($resp);
 	}
+
+	//function to cancel order
 	function cancel_order(){
 		extract($_POST);
 		$update = $this->conn->query("UPDATE `order_list` set `status` = 5 where id = '{$id}'");

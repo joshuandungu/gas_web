@@ -51,6 +51,26 @@ if (isset($_GET['id']) && $_GET['id'] > 0) {
 					</select>
 				</div>
 				<div class="form-group">
+					<label for="gas_weight_id" class="control-label">Gas Weight</label>
+					<select type="number" id="gas_weight_id" name="gas_weight"
+						class="form-control form-control-sm form-control-border select2" required>
+						<option value="" disabled <?= !isset($gas_weight) ? 'selected' : "" ?>></option>
+						<option value=6>6 Kg</option>
+						<option value=13>13 Kg</option>
+						<option value=20>20 Kg</option>
+						<option value=30>30 Kg</option>
+						<option value=40>40 Kg</option>
+						<option value=50>50 Kg</option>
+						<option value=60>60 Kg</option>
+						<option value=70>70 Kg</option>
+						<option value=80>80 Kg</option>
+						<option value=90>90 Kg</option>
+						<option value=100>100 Kg</option>
+						<option value=150>150 Kg</option>
+						
+					</select>
+				</div>
+				<div class="form-group">
 					<label for="description" class="control-label">Description</label>
 					<textarea name="description" id="description" rows="4"
 						class="form-control form-control-sm rounded-0 summernote"

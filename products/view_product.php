@@ -1,6 +1,6 @@
 <?php
 if(isset($_GET['id']) && $_GET['id'] > 0){
-    $qry = $conn->query("SELECT  p.*, v.shop_name as vendor, c.name as `category` FROM `product_list` p inner join vendor_list v on p.vendor_id = v.id inner join category_list c on p.category_id = c.id where p.delete_flag = 0 and p.id = '{$_GET['id']}'");
+    $qry = $conn->query("SELECT  p.*, v.shop_name as vendor, c.name as `category`, p.gas_weight as `weight` FROM `product_list` p inner join vendor_list v on p.vendor_id = v.id inner join category_list c on p.category_id = c.id where p.delete_flag = 0 and p.id = '{$_GET['id']}'");
     if($qry->num_rows > 0){
         foreach($qry->fetch_assoc() as $k => $v){
             $$k=$v;
@@ -54,6 +54,10 @@ if(isset($_GET['id']) && $_GET['id'] > 0){
                         <div class="d-flex">
                             <div class="col-auto px-0"><small class="text-muted">Brand: </small></div>
                             <div class="col-auto px-0 flex-shrink-1 flex-grow-1"><p class="m-0"><small class="text-muted"><?= $category ?></small></p></div>
+                        </div>
+                        <div class="d-flex">
+                            <div class="col-auto px-0"><small class="text-muted">Gas Weight: </small></div>
+                            <div class="col-auto px-0 flex-shrink-1 flex-grow-1"><p class="m-0 pl-3"><small class="text-primary"><?= format_num($weight) ?></small></p></div>
                         </div>
                         <div class="d-flex">
                             <div class="col-auto px-0"><small class="text-muted">Price: </small></div>

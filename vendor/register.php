@@ -81,10 +81,17 @@
                         </div>
                         <div class="row">
                             <div class="form-group col-md-6">
+                                <label for="email" class="control-label">email</label>
+                                <input type="email" id="email" name="email" class="form-control form-control-sm form-control-border" required>
+                            </div>
+                        
+                            <div class="form-group col-md-6">
                                 <label for="username" class="control-label">Username</label>
                                 <input type="text" id="username" name="username" class="form-control form-control-sm form-control-border" required>
                             </div>
                         </div>
+                        
+
                         <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="password" class="control-label">Password</label>

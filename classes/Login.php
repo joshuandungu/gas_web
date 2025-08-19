@@ -23,8 +23,9 @@ class Login extends DBConnection
 	{
 		extract($_POST);
 		$password = md5($password);
-		$stmt = $this->conn->prepare("SELECT * from users where username = ? and `password` = ? ");
-		$stmt->bind_param("ss", $username, $password);
+		$email = strip_tags($email);
+		$stmt = $this->conn->prepare("SELECT * from users where email = ? and `password` = ? ");
+		$stmt->bind_param("ss", $email, $password);
 		$stmt->execute();
 		$result = $stmt->get_result();
 		if ($result->num_rows > 0) {
@@ -36,7 +37,7 @@ class Login extends DBConnection
 			$this->settings->set_userdata('login_type', 1);
 			return json_encode(array('status' => 'success'));
 		} else {
-			return json_encode(array('status' => 'incorrect', 'last_qry' => "SELECT * from users where username = '$username' and `password` = md5('$password') "));
+			return json_encode(array('status' => 'incorrect', 'last_qry' => "SELECT * from users where email = '$email' and `password` = md5('$password') "));
 		}
 	}
 	public function logout()
@@ -49,9 +50,10 @@ class Login extends DBConnection
 	{
 		extract($_POST);
 		$password = md5($password);
-		$stmt = $this->conn->prepare("SELECT * from vendor_list where username = ? and `password` =? and delete_flag = ?  ");
+		$email = strip_tags($email);
+		$stmt = $this->conn->prepare("SELECT * from vendor_list where email = ? and `password` =? and delete_flag = ?  ");
 		$delete_flag = 0;
-		$stmt->bind_param("ssi", $username, $password, $delete_flag);
+		$stmt->bind_param("ssi", $email, $password, $delete_flag);
 		$stmt->execute();
 		$result = $stmt->get_result();
 		if ($result->num_rows > 0) {
@@ -70,7 +72,7 @@ class Login extends DBConnection
 			}
 		} else {
 			$resp['status'] = 'failed';
-			$resp['msg'] = ' Incorrect Username or Password.';
+			$resp['msg'] = ' Incorrect Email or Password.';
 			$resp['error'] = $this->conn->error;
 			$resp['res'] = $result;
 		}

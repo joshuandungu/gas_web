@@ -38,6 +38,7 @@
 						<th>Date Created</th>
 						<th>Image</th>
 						<th>Name</th>
+						<th>Weight in kgs</th>
 						<th>Cost</th>
 						<th>Status</th>
 						<th>Action</th>
@@ -54,6 +55,7 @@
 							<td><?php echo date("Y-m-d H:i",strtotime($row['date_created'])) ?></td>
 							<td class="text-center"><img src="<?= validate_image($row['image_path']) ?>" alt="Product Image" class="border border-gray img-thumbnail product-img"></td>
 							<td><?php echo $row['name'] ?></td>
+							<td class="text-right"><?php echo format_num($row['gas_weight']) ?></td>
 							<td class="text-right"><?php echo format_num($row['price']) ?></td>
 							<td class="text-center">
                                 <?php if($row['status'] == 1): ?>

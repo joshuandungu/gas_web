@@ -65,6 +65,15 @@
                         </p>
                       </a>
                     </li>
+                    <li class="nav-header">Gas Weight</li>
+                    <li class="nav-item dropdown">
+                      <a href="<?php echo base_url ?>vendor/?page=gas_weight" class="nav-link nav-categories">
+                        <i class="nav-icon fas fa-th-list"></i>
+                        <p>
+                          Gas Weight Listings
+                        </p>
+                      </a>
+                    </li>
                   </ul>
                 </nav>
                 <!-- /.sidebar-menu -->

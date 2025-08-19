@@ -65,6 +65,20 @@ INSERT INTO `category_list` (`id`, `vendor_id`, `name`, `description`, `status`,
 -- --------------------------------------------------------
 
 --
+
+-- Table structure for table `gas_weight_list`
+--
+
+CREATE TABLE `gas_weight_list` (
+  `id` int(30) NOT NULL,
+  `vendor_id` int(30) NOT NULL,
+  `gas_weight` INT(100) NOT NULL,
+  `status` tinyint(1) NOT NULL DEFAULT 1,
+  `delete_flag` tinyint(1) NOT NULL DEFAULT 0,
+  `date_created` datetime NOT NULL DEFAULT current_timestamp(),
+  `date_updated` datetime DEFAULT NULL ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- Table structure for table `client_list`
 --
 

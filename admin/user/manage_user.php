@@ -18,6 +18,7 @@ if(isset($_GET['id']) && $_GET['id'] > 0){
 			<div id="msg"></div>
 			<form action="" id="manage-user">	
 				<input type="hidden" name="id" value="<?php echo isset($meta['id']) ? $meta['id']: '' ?>">
+				<div class="row">
 				<div class="form-group col-6">
 					<label for="name">First Name</label>
 					<input type="text" name="firstname" id="firstname" class="form-control" value="<?php echo isset($meta['firstname']) ? $meta['firstname']: '' ?>" required>
@@ -26,10 +27,18 @@ if(isset($_GET['id']) && $_GET['id'] > 0){
 					<label for="name">Last Name</label>
 					<input type="text" name="lastname" id="lastname" class="form-control" value="<?php echo isset($meta['lastname']) ? $meta['lastname']: '' ?>" required>
 				</div>
+</div>
+<div class="row">
 				<div class="form-group col-6">
 					<label for="username">Username</label>
 					<input type="text" name="username" id="username" class="form-control" value="<?php echo isset($meta['username']) ? $meta['username']: '' ?>" required  autocomplete="off">
 				</div>
+				<div class="form-group col-6">
+					<label for="username">Email</label>
+					<input type="email" name="email" id="email" class="form-control" value="<?php echo isset($meta['email']) ? $meta['email']: '' ?>" required  autocomplete="off">
+				</div>
+</div>
+<div class="row">
 				<div class="form-group col-6">
 					<label for="password">Password</label>
 					<input type="password" name="password" id="password" class="form-control" value="" autocomplete="off" <?php echo isset($meta['id']) ? "": 'required' ?>>
@@ -44,6 +53,7 @@ if(isset($_GET['id']) && $_GET['id'] > 0){
 						<option value="2" <?php echo isset($meta['type']) && $meta['type'] == 2 ? 'selected' : '' ?>>Staff</option>
 					</select>
 				</div>
+</div>
 				<div class="form-group col-6">
 					<label for="" class="control-label">Avatar</label>
 					<div class="custom-file">

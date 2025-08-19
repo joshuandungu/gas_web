@@ -35,6 +35,7 @@
 						<th>Date Created</th>
 						<th>Image</th>
 						<th>Vendor/Product</th>
+						<th>Gas Weight</th>
 						<th>Cost</th>
 						<th>Status</th>
 						<th>Action</th>
@@ -54,6 +55,7 @@
 								<div class="border-bottom text-truncate"><?= $row['code'].'-'.$row['vendor'] ?></div>
 								<div class="text-truncate"><?= $row['name'] ?></div>
 							</td>
+							<td class="text-right"><?php echo format_num($row['gas_weight']) ?></td>
 							<td class="text-right"><?php echo format_num($row['price']) ?></td>
 							<td class="text-center">
                                 <?php if($row['status'] == 1): ?>

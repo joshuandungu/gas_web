@@ -38,6 +38,10 @@
                             <div class="col-auto px-0 flex-shrink-1 flex-grow-1"><p class="text-truncate m-0"><small class="text-muted"><?= $row['category'] ?></small></p></div>
                         </div>
                         <div class="d-flex">
+                            <div class="col-auto px-0"><small class="text-muted">Gas Weight: </small></div>
+                            <div class="col-auto px-0 flex-shrink-1 flex-grow-1"><p class="text-truncate m-0"><small class="text-muted"><?= $row['gas_weight'] ?> kgs</small></p></div>
+                        </div>
+                        <div class="d-flex">
                             <div class="col-auto px-0"><small class="text-muted">Price: </small></div>
                             <div class="col-auto px-0 flex-shrink-1 flex-grow-1"><p class="m-0 pl-3"><small class="text-primary"><?= format_num($row['price']) ?></small></p></div>
                         </div>

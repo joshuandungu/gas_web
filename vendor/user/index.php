@@ -56,6 +56,10 @@ foreach($user->fetch_array() as $k =>$v){
 							<label for="username" class="control-label">Username</label>
 							<input type="text" id="username" name="username" class="form-control form-control-sm form-control-border" value="<?= isset($username) ? $username : "" ?>" required>
 						</div>
+						<div class="form-group col-md-6">
+							<label for="email" class="control-label">Email</label>
+							<input type="email" id="email" name="email" class="form-control form-control-sm form-control-border" value="<?= isset($email) ? $email : "" ?>" required>
+						</div>
 					</div>
 					<div class="row">
 						<div class="form-group col-md-6">

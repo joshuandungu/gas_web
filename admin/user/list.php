@@ -38,6 +38,7 @@
 						<th>Avatar</th>
 						<th>Name</th>
 						<th>Username</th>
+						<th>Email</th>
 						<th>Type</th>
 						<th>Action</th>
 					</tr>
@@ -53,6 +54,7 @@
 							<td class="text-center"><img src="<?php echo validate_image($row['avatar']) ?>" class="img-avatar img-thumbnail p-0 border-2" alt="user_avatar"></td>
 							<td><?php echo ucwords($row['name']) ?></td>
 							<td ><p class="m-0 truncate-1"><?php echo $row['username'] ?></p></td>
+							<td ><p class="m-0 truncate-1"><?php echo $row['email'] ?></p></td>
 							<td><?php echo ($row['type'] == 1) ? 'Administrator' : 'Staff' ?></td>
 							<td align="center">
 								 <button type="button" class="btn btn-flat btn-default btn-sm dropdown-toggle dropdown-icon" data-toggle="dropdown">
