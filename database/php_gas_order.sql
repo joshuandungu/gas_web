@@ -304,6 +304,49 @@ INSERT INTO `vendor_list` (`id`, `code`, `shop_type_id`, `shop_name`, `shop_owne
 (14, '202508-00005', 6, 'Broadways', 'steve Jobs', '0797184321', 'b2b@254', 'stevejobs@gmail.com', '25d55ad283aa400af464c76d713c07ad', NULL, 1, 0, '2025-08-19 05:03:08', NULL);
 
 --
+
+
+-- Tracks initial STK requests initiated by our site
+CREATE TABLE IF NOT EXISTS mpesa_stk_requests (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    MerchantRequestID VARCHAR(64) NULL,
+    CheckoutRequestID VARCHAR(64) NULL UNIQUE,
+    CustomerMSISDN VARCHAR(20) NOT NULL,
+    Amount INT NOT NULL,
+    AccountReference VARCHAR(64) NULL,
+    Status VARCHAR(16) NULL,
+    ResultCode VARCHAR(8) NULL,
+    ResultDesc VARCHAR(255) NULL,
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt DATETIME NULL
+) ENGINE=InnoDB;
+
+-- Stores callback payload details from Safaricom
+CREATE TABLE IF NOT EXISTS mpesa_stk_callbacks (
+    ID INT AUTO_INCREMENT PRIMARY KEY,
+    CheckoutRequestID VARCHAR(64) NOT NULL,
+    ResultCode VARCHAR(8) NULL,
+    ResultDesc VARCHAR(255) NULL,
+    Amount DECIMAL(10,2) NULL,
+    MpesaReceiptNumber VARCHAR(32) NULL,
+    PhoneNumber VARCHAR(20) NULL,
+    TransactionDate VARCHAR(20) NULL,
+    RawPayload JSON NULL,
+    CreatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX (CheckoutRequestID)
+) ENGINE=InnoDB;
+
+
+CREATE TABLE `mpesa_requests` (
+  `id` int AUTO_INCREMENT PRIMARY KEY,
+  `order_id` varchar(50),
+  `phone` varchar(20),
+  `amount` decimal(10,2),
+  `response_raw` text,
+  `status` varchar(20),
+  `created_at` datetime
+);
+
 -- Indexes for dumped tables
 --
 

@@ -1,0 +1,24 @@
+{
+            "MerchantRequestID":"ae05-4473-8500-487672e3f67316097",
+            "CheckoutRequestID":"ws_CO_200820251827129743314978",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+{
+            "MerchantRequestID":"f33b-4c45-9fee-904913aa19db44547",
+            "CheckoutRequestID":"ws_CO_200820251858585743314978",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
+{
+            "MerchantRequestID":"5d8d-4748-8927-ae44d417b76c42265",
+            "CheckoutRequestID":"ws_CO_200820251958320743314978",
+            "ResponseCode": "0",
+            "ResponseDescription":"Success. Request accepted for processing",
+            "CustomerMessage":"Success. Request accepted for processing"
+        }
+        
